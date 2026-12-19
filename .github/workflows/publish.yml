@@ -19,12 +19,15 @@ concurrency:
 
 jobs:
   build-deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Render site
         uses: quarto-dev/quarto-actions/render@v2
